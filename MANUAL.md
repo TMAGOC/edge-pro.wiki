@@ -23,9 +23,9 @@ Also, you may want to download a newer version of Bowtie2 as it is being constan
 ## COMBINE MULTIPLE FILES:
 
 Since some genomes contain multiple chromosomes and/or plasmids, the corresponding files for each chromosome/plasmid must be combined before inputing them into EDGE-pro:  
-Combine all genome files using cat *.fasta > genome.fasta  
-Combine all ptt files using cat *.ptt > genome.ptt  
-Combine all rnt files using cat *.rnt > genome.rnt  
+Combine all genome files using `cat *.fasta > genome.fasta`  
+Combine all ptt files using `cat *.ptt > genome.ptt`  
+Combine all rnt files using `cat *.rnt > genome.rnt`  
 WARNING: All 3 types of files must have the same order of chromosomes/plasmids (e.g. if chr1 is before chr2 in genome.fasta file, then chr1 must be before chr2 in ptt and rnt files as well). If there is no ptt or rnt file for one of chromosomes/plasmids, place this chromosome/plasmid at the end of the file.  
 
 
@@ -39,13 +39,15 @@ if reads in both files are of the same length. Otherwise, please run the pipelin
 ```
 ./addColumn.perl <file1> <file2> 2 2 <prefix> <order>
 ```
-file1 is the counts file obtained from the first run of pipeline (it is of the form prefix.counts_x, where prefix is the PREFIX value when ./run.perl is run, and x is the order --see below for the explanation of the output files).  
+file1 is the counts file obtained from the first run of pipeline (it is of the form prefix.counts_x, where prefix is the PREFIX value when 
+`./run.perl` is run, and x is the order --see below for the explanation of the output files).  
 If reads are paired-end reads, do not combine first and second mates.
 
 
 ## RUNNING EDGE-pro:
 
-./edge.pl script must be in the working directory or it should be called by PATH/edge.pl, where PATH is replaced by absolute or relative path to the directory where run.perl is located since specification by -s (see optional files/parameters) only refers to scripts other than edge.pl.
+`./edge.pl` script must be in the working directory or it should be called by `PATH/edge.pl`, where PATH is replaced by absolute or 
+relative path to the directory where `run.perl` is located since specification by -s (see optional files/parameters) only refers to scripts other than `edge.pl`.
 
 
 ## MANDATORY FILES:
@@ -58,19 +60,19 @@ If reads are paired-end reads, do not combine first and second mates.
 
 ## OPTIONAL FILES/PARAMETERS:
 
--v reads2: fastq file of mates in paired-end data. If this file is not entered, single-end reads are assumed.
--m min: min is an integer value. It is minimum insert size in paired-end library. Default: 0.
--M max: max is an integer value. It is maximum insert size in paired-end library. Default: 500.
--t threads: threads is an integer value. It is the number of threads to be used by Bowtie2. Default: 1.
-OMP_NUM_THREADS is an integer environmental optional parameter that specifies the number of threads to be used to count per base coverage. Note that it is entered before the command ./edge.pl. Default: 16.
--s source_dir: It is a string specifying the absolute of relative path to the directory that contains all scripts. Default: working directory.
--o prefix: It is a string specifying the prefix of all output files. Default: out.
--w window: It is an integer specifying the window size close to overlapping region used to approximate the coverage of a gene close to the overlapping region in order to distrbute the coverage of the overlapping region between two overlapping genes. Default: 100.
--i untranslated region: It is an integer specifying the window size of the untranslated region bewteen the initial transcription site and the start codon. Default: 40.
--x similarity: It is a decimal number spcifying the percentage used to determine when two coverage values are considered similar. For example, if the similarity is x, and coverage of a region is C, then another region is considered similarly expressed if its coverage is in the interval [(1-x)*C,(1+x)*C]. Default: 0.15.
--l read length: It is an integer specifying the read length. If read length is not specofied, the first 1000 reads are used to approximate the read length.
--c min coverage: It is an integer specifying the minimum average coverage of gene for gene to be considered expressed. Coverage less than specified is assumed to be noise and gene is considered to not be expressed. Default: 3.
--n count type: It is 0 or 1 specifying how to count reads that map to multiple places. 0 denotes giving a partial count to each place where the read maps. 1 denotes picking randomly one of the places where the read maps and assigning full count to that one place. Default: 0.\n".
+-v reads2: fastq file of mates in paired-end data. If this file is not entered, single-end reads are assumed.  
+-m min: min is an integer value. It is minimum insert size in paired-end library. Default: 0.  
+-M max: max is an integer value. It is maximum insert size in paired-end library. Default: 500.  
+-t threads: threads is an integer value. It is the number of threads to be used by Bowtie2. Default: 1.  
+OMP_NUM_THREADS is an integer environmental optional parameter that specifies the number of threads to be used to count per base coverage. Note that it is entered before the command ./edge.pl. Default: 16.  
+-s source_dir: It is a string specifying the absolute of relative path to the directory that contains all scripts. Default: working directory.  
+-o prefix: It is a string specifying the prefix of all output files. Default: out.  
+-w window: It is an integer specifying the window size close to overlapping region used to approximate the coverage of a gene close to the overlapping region in order to distrbute the coverage of the overlapping region between two overlapping genes. Default: 100.  
+-i untranslated region: It is an integer specifying the window size of the untranslated region bewteen the initial transcription site and the start codon. Default: 40.  
+-x similarity: It is a decimal number spcifying the percentage used to determine when two coverage values are considered similar. For example, if the similarity is x, and coverage of a region is C, then another region is considered similarly expressed if its coverage is in the interval [(1-x)*C,(1+x)*C]. Default: 0.15.  
+-l read length: It is an integer specifying the read length. If read length is not specofied, the first 1000 reads are used to approximate the read length.  
+-c min coverage: It is an integer specifying the minimum average coverage of gene for gene to be considered expressed. Coverage less than specified is assumed to be noise and gene is considered to not be expressed. Default: 3.  
+-n count type: It is 0 or 1 specifying how to count reads that map to multiple places. 0 denotes giving a partial count to each place where the read maps. 1 denotes picking randomly one of the places where the read maps and assigning full count to that one place. Default: 0.\n".  
 
 
 ## OUTPUT FILES:
