@@ -52,15 +52,15 @@ relative path to the directory where `run.perl` is located since specification b
 
 ## MANDATORY FILES:
 
--g genome: fasta file containing bacterial genome. If multiple chromosomes/plasmids exist, they must be combined into one file before running EDGE-pro (see "combined multiple files" above)  
--p ptt: ptt file with coordinates of coding genes, in Genbank format. If multiple chromosomes/plasmids exist, see "combine multiple files" above.  
--r rnt: rnt file with coordinates of rRNAs and tRNAs, in Genbank format. If multiple chromosomes/plasmids exist, see "combine multiple files" above.  
--u reads: fastq file of reads. If multiple fastq files exists, see "multiple reads files" above.   
+`-g genome`: fasta file containing bacterial genome. If multiple chromosomes/plasmids exist, they must be combined into one file before running EDGE-pro (see "combined multiple files" above)  
+`-p ptt`: ptt file with coordinates of coding genes, in Genbank format. If multiple chromosomes/plasmids exist, see "combine multiple files" above.  
+`-r rnt`: rnt file with coordinates of rRNAs and tRNAs, in Genbank format. If multiple chromosomes/plasmids exist, see "combine multiple files" above.  
+`-u reads`: fastq file of reads. If multiple fastq files exists, see "multiple reads files" above.   
 
 
 ## OPTIONAL FILES/PARAMETERS:
 
--v reads2: fastq file of mates in paired-end data. If this file is not entered, single-end reads are assumed.  
+`-v reads2`: fastq file of mates in paired-end data. If this file is not entered, single-end reads are assumed.  
 -m min: min is an integer value. It is minimum insert size in paired-end library. Default: 0.  
 -M max: max is an integer value. It is maximum insert size in paired-end library. Default: 500.  
 -t threads: threads is an integer value. It is the number of threads to be used by Bowtie2. Default: 1.  
