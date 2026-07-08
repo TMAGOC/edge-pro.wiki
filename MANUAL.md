@@ -61,33 +61,33 @@ relative path to the directory where `run.perl` is located since specification b
 ## OPTIONAL FILES/PARAMETERS:
 
 `-v reads2`: fastq file of mates in paired-end data. If this file is not entered, single-end reads are assumed.  
--m min: min is an integer value. It is minimum insert size in paired-end library. Default: 0.  
--M max: max is an integer value. It is maximum insert size in paired-end library. Default: 500.  
--t threads: threads is an integer value. It is the number of threads to be used by Bowtie2. Default: 1.  
-OMP_NUM_THREADS is an integer environmental optional parameter that specifies the number of threads to be used to count per base coverage. Note that it is entered before the command ./edge.pl. Default: 16.  
--s source_dir: It is a string specifying the absolute of relative path to the directory that contains all scripts. Default: working directory.  
--o prefix: It is a string specifying the prefix of all output files. Default: out.  
--w window: It is an integer specifying the window size close to overlapping region used to approximate the coverage of a gene close to the overlapping region in order to distrbute the coverage of the overlapping region between two overlapping genes. Default: 100.  
--i untranslated region: It is an integer specifying the window size of the untranslated region bewteen the initial transcription site and the start codon. Default: 40.  
--x similarity: It is a decimal number spcifying the percentage used to determine when two coverage values are considered similar. For example, if the similarity is x, and coverage of a region is C, then another region is considered similarly expressed if its coverage is in the interval [(1-x)*C,(1+x)*C]. Default: 0.15.  
--l read length: It is an integer specifying the read length. If read length is not specofied, the first 1000 reads are used to approximate the read length.  
--c min coverage: It is an integer specifying the minimum average coverage of gene for gene to be considered expressed. Coverage less than specified is assumed to be noise and gene is considered to not be expressed. Default: 3.  
--n count type: It is 0 or 1 specifying how to count reads that map to multiple places. 0 denotes giving a partial count to each place where the read maps. 1 denotes picking randomly one of the places where the read maps and assigning full count to that one place. Default: 0.\n".  
+`-m min`: min is an integer value. It is minimum insert size in paired-end library. Default: 0.  
+`-M max`: max is an integer value. It is maximum insert size in paired-end library. Default: 500.  
+`-t threads`: threads is an integer value. It is the number of threads to be used by Bowtie2. Default: 1.  
+`OMP_NUM_THREADS` is an integer environmental optional parameter that specifies the number of threads to be used to count per base coverage. Note that it is entered before the command ./edge.pl. Default: 16.  
+`-s source_dir`: It is a string specifying the absolute of relative path to the directory that contains all scripts. Default: working directory.  
+`-o prefix`: It is a string specifying the prefix of all output files. Default: out.  
+`-w window`: It is an integer specifying the window size close to overlapping region used to approximate the coverage of a gene close to the overlapping region in order to distrbute the coverage of the overlapping region between two overlapping genes. Default: 100.  
+`-i untranslated region`: It is an integer specifying the window size of the untranslated region bewteen the initial transcription site and the start codon. Default: 40.  
+`-x similarity`: It is a decimal number spcifying the percentage used to determine when two coverage values are considered similar. For example, if the similarity is x, and coverage of a region is C, then another region is considered similarly expressed if its coverage is in the interval [(1-x)*C,(1+x)*C]. Default: 0.15.  
+`-l read length`: It is an integer specifying the read length. If read length is not specofied, the first 1000 reads are used to approximate the read length.  
+`-c min coverage`: It is an integer specifying the minimum average coverage of gene for gene to be considered expressed. Coverage less than specified is assumed to be noise and gene is considered to not be expressed. Default: 3.  
+`-n count type`: It is 0 or 1 specifying how to count reads that map to multiple places. 0 denotes giving a partial count to each place where the read maps. 1 denotes picking randomly one of the places where the read maps and assigning full count to that one place. Default: 0.\n".  
 
 
 ## OUTPUT FILES:
 
 All output files are named prefix.*_x, where prefix is specified by parameter -o, x is a number/order that speficies the "order number" of a gene/plasmid to which the output corresponds (the order is assigned based on the order in which chromosomes/plasmids are listed in the reference genome's fasta file, starting with 0), and the * is replaced by one of the following:  
-rpkm: the most important file. It contains for each gene: gene name, start and end coordinates of the gene, average coverage for the gene, number of reads mapping the gene, and the RPKM value of the gene.  
-counts: It contains the position in the genome, and the number of reads mapped to that position (i.e. coverage for each base)  
-uniqueCounts: Same as 'counts' file, but numbers are based only on the uniquelly mapped reads.  
-multipleCounts: Same as 'counts' file, but numbers are based only on the reads mapped to multiple places.  
-alignments: Bowtie2 output file.  
-numberReads: Total number of mapped reads (i.e., numberUniqueReads+numnerMultiReads).  
-numberUniqueReads: number of uniquelly mapped reads.  
-numberMultiReads: number of reads mapped to multiple places.  
-rRNA.numberReads: number of reads mapped to rRNAs.  
-rpkm.numberReads: number of reads used in calculating RPKM values (i.e., numberReads-rRNA.numberReads).
+`rpkm`: the most important file. It contains for each gene: gene name, start and end coordinates of the gene, average coverage for the gene, number of reads mapping the gene, and the RPKM value of the gene.  
+`counts`: It contains the position in the genome, and the number of reads mapped to that position (i.e. coverage for each base)  
+`uniqueCounts`: Same as 'counts' file, but numbers are based only on the uniquelly mapped reads.  
+`multipleCounts`: Same as 'counts' file, but numbers are based only on the reads mapped to multiple places.  
+`alignments`: Bowtie2 output file.  
+`numberReads`: Total number of mapped reads (i.e., numberUniqueReads+numnerMultiReads).  
+`numberUniqueReads`: number of uniquelly mapped reads.  
+`numberMultiReads`: number of reads mapped to multiple places.  
+`rRNA.numberReads`: number of reads mapped to rRNAs.  
+`rpkm.numberReads`: number of reads used in calculating RPKM values (i.e., numberReads-rRNA.numberReads).
 
 
 ## DIFFERENTIAL EXPRESSION:
@@ -115,11 +115,11 @@ Send an e-mail to [edge.comments@gmail.com](mailto:edge.comments@gmail.com)
 ## EXAMPLE
 
 The 'example' directory, which is included in tar file, contains five files:  
-Cjejuni.fa: genome file  
-Cjejuni.ptt: ptt file  
-Cjejuni.rnt: rnt file  
-wild1.fastq: reads from one sample  
-wild2.fastq: reads from second sample  
+`Cjejuni.fa`: genome file  
+`Cjejuni.ptt`: ptt file  
+`Cjejuni.rnt`: rnt file  
+`wild1.fastq`: reads from one sample  
+`wild2.fastq`: reads from second sample  
 
 You can enter the 'example' directory by typing 
 
@@ -139,7 +139,8 @@ To run EDGE-pro, type:
 ../edge.pl -g Cjejuni.fa -p Cjejuni.ptt -r Cjejuni.rnt -u wild1.fastq -s ..
 ```
 
-In this example, the source code is in directory one level higher, so we call EDGE-pro by specifying ".." in front of edge.pl and we specify the path to source code by "..". If for example, the code was downloaded into the directory /home/packages/edge, we would run EDGE-pro by
+In this example, the source code is in directory one level higher, so we call EDGE-pro by specifying ".." in front of edge.pl and we specify the path to source code by "..". 
+If for example, the code was downloaded into the directory /home/packages/edge, we would run EDGE-pro by
 
 ```
 /home/packages/edge -g Cjejuni.fa -p Cjejuni.ptt -r Cjejuni.rnt -u wild1.fastq -s /home/packages/edge
@@ -154,8 +155,8 @@ OMP_NUM_THREADS=8 ../edge.pl -g Cjejuni.fa -p Cjejuni.ptt -r Cjejuni.rnt -u wild
 Here, we allow count.cpp module (coverage per base count) to run on 8 threads, and alignment by Bowtie2 to run on 16 threads.
 
 The most important output file will be out.rpkm_0.  
-Since C.jejuni has only one chromosome/plasmid, there is only one rpkm output file, denoted by "_0" at the end. If there were multiple chromosomes/plasmids, the output files would be
-out.rpkm_0, out.rpkm_1, out.rpkm_2, etc.
+Since C.jejuni has only one chromosome/plasmid, there is only one rpkm output file, denoted by "_0" at the end. 
+If there were multiple chromosomes/plasmids, the output files would be out.rpkm_0, out.rpkm_1, out.rpkm_2, etc.
 
 If you want to change the prefix of output files, run  
 
@@ -163,8 +164,7 @@ If you want to change the prefix of output files, run
 ../edge.pl -g Cjejuni.fa -p Cjejuni.ptt -r Cjejuni.rnt -u wild1.fastq -s .. -o wild1
 ```
 
-The rpkm output file will be 
-wild1.rpkm_0
+The rpkm output file will be  `wild1.rpkm_0`
 
 If you have paired-end reads, run
 
@@ -183,7 +183,7 @@ EDGE-pro does not perform differential expression between multiple samples, but 
 ../edge.pl -g Cjejuni.fa -p Cjejuni.ptt -r Cjejuni.rnt -u wild2.fastq -s .. -o wild2
 ```
 
-The rpkm outputs will be wild1.rpkm_0 and wild2.rpkm_0. To convert these outputs into input used by DESeq, run
+The rpkm outputs will be `wild1.rpkm_0` and `wild2.rpkm_0`. To convert these outputs into input used by DESeq, run
 
 ```
 ../edgeToDeseq.perl wild1.rpkm_0 wild2.rpkm_0 
@@ -191,7 +191,7 @@ The rpkm outputs will be wild1.rpkm_0 and wild2.rpkm_0. To convert these outputs
 
 (If source code is elsewhere, replace ".." by the path to source code.)
 The output of edgeToDeseq will be in 'deseqFile' file.
-If more than two files are to be analized by DESeq, all the files could be combined by one call to edgeToDeseq.perl:
+If more than two files are to be analized by DESeq, all the files could be combined by one call to `edgeToDeseq.perl`:
 
 ```
 PATH/edgeToDeseq.perl <file1> <file2> <file3> <..>
