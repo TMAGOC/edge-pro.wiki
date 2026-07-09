@@ -23,7 +23,7 @@ To extract the files to the current directory type
 tar -vxf EDGE_pro_v1.3.1.tar.gz
 ```
        
-The software was developed and tested on a Linux x86_64 system. Instructions for other platforms are provided in the [MANUAL](MANUAL).  
+The software was developed and tested on a Linux x86_64 system. Instructions for other platforms are provided in the [MANUAL](MANUAL.md).  
    
 ## Questions/Comments/Requests
 
