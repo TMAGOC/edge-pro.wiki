@@ -1,5 +1,4 @@
-# EDGE-pro (Estimated Degree of Gene Expression for Prokaryotes) quantifies the expression level of each gene in a bacterial organism.
-
+# EDGE-pro<br>Prokaryotic transcriptome analysis system
 
 ## INSTALATION
 

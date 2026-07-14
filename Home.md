@@ -16,7 +16,7 @@ RNA-seq, one that is generally ignored by programs designed for eukaryotic RNA-s
 This software is 
 <a href="https://opensource.org/">OSI Certified Open Source Software<img src="https://upload.wikimedia.org/wikipedia/commons/c/c0/Osi_standard_logo.png" alt="OSI Approved" width="60"></a>
    
-Click to [download the EDGE-pro software (v1.3.1)](EDGE_pro_v1.3.1.tar.gz) (Released 05/31/2013)   
+Click to [download the EDGE-pro software (v1.3.1)](ftp://ftp.ccb.jhu.edu/pub/software/EDGE-pro/EDGE_pro_v1.3.1.tar.gz) (Released 05/31/2013)   
    
 To extract the files to the current directory type  
 ```   
