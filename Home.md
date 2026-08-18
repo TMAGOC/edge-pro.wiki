@@ -33,7 +33,7 @@ Send an e-mail to [edge.comments@gmail.com](mailto:edge.comments@gmail.com).  
 
 Please reference our paper:  
 T. Magoc, D. Wood, and S.L. Salzberg. 
-[EDGE-pro: Estimated Degree of Gene Expression in Prokaryotic Genomes](https://www.la-press.com/edge-pro-estimated-degree-of-gene-expression-in-prokaryotic-genomes-article-a3586-abstract).
+[EDGE-pro: Estimated Degree of Gene Expression in Prokaryotic Genomes](https://pmc.ncbi.nlm.nih.gov/articles/PMC3603529).
 Evolutionary Bioinformatics vol.9, pp.127-136, 2013.    
    
 ## Funding
